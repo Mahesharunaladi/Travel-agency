@@ -42,13 +42,13 @@ jobs:
 
       - name: 📦 Install dependencies
         run: |
-          cd backend
+          cd backend/node
           npm ci
 
       - name: ✅ Validate migration files
         id: validate
         run: |
-          cd backend
+          cd backend/node
           MIGRATION_COUNT=$(find src/migrations -name "*.ts" | wc -l)
           echo "migration-count=${MIGRATION_COUNT}" >> $GITHUB_OUTPUT
           
@@ -57,7 +57,7 @@ jobs:
 
       - name: 🔍 Check for migration conflicts
         run: |
-          cd backend
+          cd backend/node
           npm run typeorm -- migration:show | grep -i "pending" || echo "No pending migrations"
 
   backup-database:
@@ -127,7 +127,7 @@ jobs:
 
       - name: 📦 Install dependencies
         run: |
-          cd backend
+          cd backend/node
           npm ci
 
       - name: 🔧 Configure AWS credentials
@@ -140,7 +140,7 @@ jobs:
       - name: 🔐 Retrieve database secrets
         id: secrets
         run: |
-          cd backend
+          cd backend/node
           DATABASE_URL=$(aws secretsmanager get-secret-value --secret-id ${{ inputs.environment || 'staging' }}/database-url --query SecretString --output text)
           echo "::add-mask::$DATABASE_URL"
           echo "database-url=$DATABASE_URL" >> $GITHUB_OUTPUT
@@ -149,7 +149,7 @@ jobs:
         env:
           DATABASE_URL: ${{ steps.secrets.outputs.database-url }}
         run: |
-          cd backend
+          cd backend/node
           if [ -z "${{ inputs.migration_name }}" ]; then
             echo "Running all pending migrations..."
             npm run typeorm -- migration:run
@@ -162,7 +162,7 @@ jobs:
         env:
           DATABASE_URL: ${{ steps.secrets.outputs.database-url }}
         run: |
-          cd backend
+          cd backend/node
           npm run typeorm -- migration:show
 
       - name: 📢 Notify migration success
@@ -198,7 +198,7 @@ jobs:
 
       - name: 📦 Install dependencies
         run: |
-          cd backend
+          cd backend/node
           npm ci
 
       - name: 🔧 Configure AWS credentials
@@ -212,7 +212,7 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets[format('DATABASE_URL_{0}', inputs.environment || 'STAGING')] }}
         run: |
-          cd backend
+          cd backend/node
           npm run db:verify-integrity
 
   migration-summary:

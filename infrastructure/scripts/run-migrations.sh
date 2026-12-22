@@ -44,15 +44,15 @@ create_backup() {
 # Function to validate migrations
 validate_migrations() {
     echo -e "${YELLOW}✅ Validating migrations...${NC}"
-    cd backend
+    cd backend/node
     npm run typeorm -- migration:show
-    cd ..
+    cd ../..
 }
 
 # Function to run migrations
 run_migrations() {
     echo -e "${YELLOW}🚀 Running migrations...${NC}"
-    cd backend
+    cd backend/node
     
     if [ -z "$MIGRATION_NAME" ]; then
         echo -e "${YELLOW}Running all pending migrations...${NC}"
@@ -62,24 +62,24 @@ run_migrations() {
         npm run typeorm -- migration:run -m "$MIGRATION_NAME"
     fi
     
-    cd ..
+    cd ../..
     echo -e "${GREEN}✅ Migrations completed${NC}"
 }
 
 # Function to verify migration
 verify_migration() {
     echo -e "${YELLOW}🔍 Verifying migrations...${NC}"
-    cd backend
+    cd backend/node
     npm run typeorm -- migration:show
-    cd ..
+    cd ../..
 }
 
 # Function to rollback migration
 rollback_migration() {
     echo -e "${YELLOW}⏮️  Rolling back last migration...${NC}"
-    cd backend
+    cd backend/node
     npm run typeorm -- migration:revert
-    cd ..
+    cd ../..
 }
 
 # Main execution

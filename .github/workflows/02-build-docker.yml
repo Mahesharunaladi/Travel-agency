@@ -38,7 +38,7 @@ jobs:
 
       - name: 🏗️ Build Backend JAR
         run: |
-          cd backend
+          cd backend/java
           mvn clean package -DskipTests \
             -Dorg.slf4j.simpleLogger.defaultLogLevel=error
 
@@ -67,8 +67,8 @@ jobs:
       - name: 🐳 Build and push Backend image
         uses: docker/build-push-action@v5
         with:
-          context: ./backend
-          file: ./backend/Dockerfile
+          context: ./backend/node
+          file: ./backend/node/config/Dockerfile
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta-backend.outputs.tags }}
           labels: ${{ steps.meta-backend.outputs.labels }}
@@ -134,7 +134,7 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: ./frontend
-          file: ./frontend/Dockerfile
+          file: ./frontend/config/Dockerfile
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta-frontend.outputs.tags }}
           labels: ${{ steps.meta-frontend.outputs.labels }}

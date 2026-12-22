@@ -64,33 +64,33 @@ jobs:
 
       - name: 🏗️ Build with Maven
         run: |
-          cd backend
+          cd backend/java
           mvn clean package -DskipTests \
             -Dorg.slf4j.simpleLogger.defaultLogLevel=error
 
       - name: 🧪 Run Unit Tests
         run: |
-          cd backend
+          cd backend/java
           mvn test \
             -Dorg.slf4j.simpleLogger.defaultLogLevel=error
 
       - name: 📊 Generate Code Coverage
         run: |
-          cd backend
+          cd backend/java
           mvn jacoco:report \
             -Dorg.slf4j.simpleLogger.defaultLogLevel=error
 
       - name: 📈 Upload Coverage Reports
         uses: codecov/codecov-action@v3
         with:
-          files: ./backend/target/site/jacoco/jacoco.xml
+          files: ./backend/java/target/site/jacoco/jacoco.xml
           flags: unittests
           name: codecov-java
           fail_ci_if_error: false
 
       - name: 📋 Analyze with SonarQube
         run: |
-          cd backend
+          cd backend/java
           mvn sonar:sonar \
             -Dsonar.projectKey=airline-booking-backend \
             -Dsonar.sources=src/main/java \
@@ -159,7 +159,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: backend-lint-report-node${{ matrix.node-version }}
-          path: backend/.eslintrc
+          path: backend/node/config/.eslintrc.js
 
   backend-test:
     name: ✅ Backend Unit Tests
@@ -201,14 +201,14 @@ jobs:
 
       - name: 📦 Install dependencies
         run: |
-          cd backend
+          cd backend/node
           npm ci
 
       - name: 🗄️ Setup test database
         env:
           DATABASE_URL: postgresql://test_user:test_password@localhost:5432/airline_booking_test
         run: |
-          cd backend
+          cd backend/node
           npm run typeorm migration:run
 
       - name: 🧪 Run unit tests
@@ -216,13 +216,13 @@ jobs:
           DATABASE_URL: postgresql://test_user:test_password@localhost:5432/airline_booking_test
           REDIS_URL: redis://localhost:6379
         run: |
-          cd backend
+          cd backend/node
           npm run test -- --coverage
 
       - name: 📊 Upload coverage to Codecov
         uses: codecov/codecov-action@v3
         with:
-          files: ./backend/coverage/lcov.info
+          files: ./backend/node/coverage/lcov.info
           flags: backend-unit
           name: backend-coverage
 
@@ -231,7 +231,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: backend-test-report
-          path: backend/test-results.xml
+          path: backend/node/test-results.xml
 
   # ─────────────────────────────────────────────────────────────
   # FRONTEND LINTING & TESTING
@@ -365,8 +365,8 @@ jobs:
 
       - name: 📦 Install dependencies
         run: |
-          cd backend && npm ci
-          cd ../frontend && npm ci
+          cd backend/node && npm ci
+          cd ../../frontend && npm ci
 
       - name: 🎯 SonarQube scan
         uses: SonarSource/sonarcloud-github-action@master

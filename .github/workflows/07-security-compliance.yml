@@ -154,8 +154,8 @@ jobs:
 
       - name: 🏗️ Build
         run: |
-          cd backend && npm run build
-          cd ../frontend && npm run build
+          cd backend/node && npm run build
+          cd ../../frontend && npm run build
 
       - name: 📊 Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v2

@@ -75,7 +75,7 @@ jobs:
 
       - name: 📦 Check for Updates (Backend)
         run: |
-          cd backend
+          cd backend/java
           mvn versions:display-dependency-updates || true
 
       - name: 🔧 Setup Node.js

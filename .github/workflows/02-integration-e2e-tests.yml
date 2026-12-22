@@ -67,14 +67,14 @@ jobs:
 
       - name: 📦 Install dependencies
         run: |
-          cd backend
+          cd backend/node
           npm ci
 
       - name: 🗄️ Setup test database
         env:
           DATABASE_URL: postgresql://integration_user:integration_password@localhost:5432/airline_booking_integration
         run: |
-          cd backend
+          cd backend/node
           npm run typeorm migration:run
 
       - name: 🧪 Run integration tests
@@ -84,13 +84,13 @@ jobs:
           RABBITMQ_URL: amqp://guest:guest@localhost:5672
           NODE_ENV: test
         run: |
-          cd backend
+          cd backend/node
           npm run test:integration -- --coverage
 
       - name: 📊 Upload integration test coverage
         uses: codecov/codecov-action@v3
         with:
-          files: ./backend/coverage/lcov.info
+          files: ./backend/node/coverage/lcov.info
           flags: backend-integration
           name: backend-integration-coverage
         if: always()
@@ -100,7 +100,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: backend-integration-report
-          path: backend/test-results-integration.xml
+          path: backend/node/test-results-integration.xml
 
   # ─────────────────────────────────────────────────────────────
   # FRONTEND E2E TESTS (Cypress)
@@ -150,14 +150,14 @@ jobs:
 
       - name: 📦 Install backend dependencies
         run: |
-          cd backend
+          cd backend/node
           npm ci
 
       - name: 🗄️ Setup E2E database
         env:
           DATABASE_URL: postgresql://e2e_user:e2e_password@localhost:5432/airline_booking_e2e
         run: |
-          cd backend
+          cd backend/node
           npm run typeorm migration:run
 
       - name: 🚀 Start backend server
@@ -166,7 +166,7 @@ jobs:
           REDIS_URL: redis://localhost:6379
           NODE_ENV: test
         run: |
-          cd backend
+          cd backend/node
           npm start &
           sleep 10
 
@@ -242,14 +242,14 @@ jobs:
 
       - name: 📦 Install backend dependencies
         run: |
-          cd backend
+          cd backend/node
           npm ci
 
       - name: 🗄️ Setup load test database
         env:
           DATABASE_URL: postgresql://load_user:load_password@localhost:5432/airline_booking_load
         run: |
-          cd backend
+          cd backend/node
           npm run typeorm migration:run
 
       - name: 🚀 Start backend server
@@ -258,7 +258,7 @@ jobs:
           REDIS_URL: redis://localhost:6379
           NODE_ENV: production
         run: |
-          cd backend
+          cd backend/node
           npm start &
           sleep 10
 
@@ -298,12 +298,12 @@ jobs:
 
       - name: 📦 Install backend dependencies
         run: |
-          cd backend
+          cd backend/node
           npm ci
 
       - name: ✅ Validate OpenAPI schema
         run: |
-          cd backend
+          cd backend/node
           npm run schema:validate
 
   # ─────────────────────────────────────────────────────────────

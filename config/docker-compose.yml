@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   # ─────────────────────────────────────────────────────────────
   # DATABASE
@@ -42,12 +40,12 @@ services:
       - airline-booking
 
   # ─────────────────────────────────────────────────────────────
-  # BACKEND (JAVA/SPRING BOOT)
+  # BACKEND (NESTJS)
   # ─────────────────────────────────────────────────────────────
   backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: ../backend/node
+      dockerfile: config/Dockerfile
     container_name: airline-booking-backend
     environment:
       # Database
@@ -79,16 +77,16 @@ services:
     networks:
       - airline-booking
     volumes:
-      - ./backend:/app
-      - /app/target
+      - ../backend/node:/app
+      - /app/node_modules
 
   # ─────────────────────────────────────────────────────────────
   # FRONTEND (NEXT.JS)
   # ─────────────────────────────────────────────────────────────
   frontend:
     build:
-      context: ./frontend
-      dockerfile: Dockerfile
+      context: ../frontend
+      dockerfile: config/Dockerfile
     container_name: airline-booking-frontend
     environment:
       NEXT_PUBLIC_API_URL: http://localhost:3001/api/v1
@@ -100,7 +98,7 @@ services:
     networks:
       - airline-booking
     volumes:
-      - ./frontend:/app
+      - ../frontend:/app
       - /app/.next
       - /app/node_modules
 
@@ -111,7 +109,7 @@ services:
     image: prom/prometheus:latest
     container_name: airline-booking-prometheus
     volumes:
-      - ./infrastructure/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ../infrastructure/prometheus.yml:/etc/prometheus/prometheus.yml
       - prometheus_data:/prometheus
     ports:
       - "9090:9090"
@@ -132,7 +130,7 @@ services:
       GF_USERS_ALLOW_SIGN_UP: 'false'
     volumes:
       - grafana_data:/var/lib/grafana
-      - ./infrastructure/grafana/provisioning:/etc/grafana/provisioning
+      - ../infrastructure/grafana/provisioning:/etc/grafana/provisioning
     ports:
       - "3100:3000"
     depends_on:
@@ -185,7 +183,7 @@ services:
     image: docker.elastic.co/logstash/logstash:8.5.0
     container_name: airline-booking-logstash
     volumes:
-      - ./infrastructure/logstash.conf:/usr/share/logstash/pipeline/logstash.conf
+      - ../infrastructure/logstash.conf:/usr/share/logstash/pipeline/logstash.conf
     environment:
       LS_JAVA_OPTS: "-Xmx256m -Xms256m"
     ports:

@@ -5,8 +5,8 @@
     "target": "ES2021",
     "lib": ["ES2021"],
     "sourceMap": true,
-    "outDir": "./dist",
-    "baseUrl": "./",
+    "outDir": "../dist",
+    "baseUrl": "..",
     "incremental": true,
     "skipLibCheck": true,
     "strictNullChecks": true,
@@ -23,6 +23,6 @@
       "src/*": ["src/*"]
     }
   },
-  "include": ["src/**/*.ts", "prisma/**/*.ts"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["../src/**/*.ts", "../prisma/**/*.ts"],
+  "exclude": ["../node_modules", "../dist"]
 }

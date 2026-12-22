@@ -47,25 +47,17 @@ fi
 echo -e "${GREEN}✓ Docker installed${NC}"
 
 # Check Docker Compose
-if ! command -v docker-compose &> /dev/null; then
+if ! docker compose version &> /dev/null; then
     echo -e "${RED}✗ Docker Compose is not installed${NC}"
     exit 1
 fi
 echo -e "${GREEN}✓ Docker Compose installed${NC}"
 
 echo ""
-echo "🔧 Setting up project structure..."
-
-# Create necessary directories
-mkdir -p backend/src/{main,test}/{java/com/airlinebooking/{entity,dto,repository,service,controller,config,security,exception},resources}
-mkdir -p frontend/src/{app,lib,services,store,components}
-mkdir -p infrastructure/{scripts,docker,k8s}
-
-echo ""
 echo "🗄️ Starting services with Docker Compose..."
 
 # Start services
-docker-compose up -d
+docker compose -f config/docker-compose.yml up -d
 
 # Wait for services to be healthy
 echo ""
@@ -89,10 +81,10 @@ fi
 echo ""
 echo "🏗️ Building backend..."
 
-cd backend
+cd backend/java
 mvn clean install -DskipTests -q
 echo -e "${GREEN}✓ Backend built successfully${NC}"
-cd ..
+cd ../..
 
 echo ""
 echo "🎨 Building frontend..."
@@ -107,10 +99,10 @@ echo ""
 echo "🧪 Running tests..."
 
 echo "Running backend tests..."
-cd backend
+cd backend/java
 mvn test -q
 echo -e "${GREEN}✓ Backend tests passed${NC}"
-cd ..
+cd ../..
 
 echo "Running frontend tests..."
 cd frontend
@@ -147,9 +139,9 @@ echo "  - Grafana:     http://localhost:3100"
 echo "  - Kibana:      http://localhost:5601"
 echo ""
 echo "📚 Next steps:"
-echo "  1. Backend: cd backend && mvn spring-boot:run"
+echo "  1. Spring Boot backend: cd backend/java && mvn spring-boot:run"
 echo "  2. Frontend: cd frontend && npm run dev"
 echo ""
-echo "📖 Documentation: See DEVELOPMENT_GUIDE.md"
+echo "📖 Documentation: See README.md"
 echo "🔗 API Docs: http://localhost:3001/swagger-ui.html"
 echo ""
