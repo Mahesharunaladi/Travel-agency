@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit",
-    "format": "prettier --config config/.prettierrc --write \"src/**/*.{ts,tsx,json,md}\"",
+    "format": "prettier --config config/prettier.json --write \"src/**/*.{ts,tsx,json,md}\"",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage"
