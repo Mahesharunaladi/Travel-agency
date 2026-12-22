@@ -23,11 +23,9 @@
     "noUnusedParameters": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-    "baseUrl": "..",
+    "rootDir": "..",
     "paths": {
-      "@/*": [
-        "src/*"
-      ]
+      "@/*": ["../src/*"]
     },
     "plugins": [
       {
